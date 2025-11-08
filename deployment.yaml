@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myprivateapp-deploy
+  namespace: myspace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: myprivateapp
+  template:
+    metadata:
+      labels:
+        app: myprivateapp
+    spec:
+      serviceAccountName: my-unique-sa   # MUHIM: SA ni shu yerda ishlatyapmiz
+      containers:
+        - name: app
+          image: ogabek0331/myprivateapp:v1   # Docker Hub’dagi PRIVATE image
+          ports:
+            - containerPort: 8080             # kerakli port bo‘lsa
